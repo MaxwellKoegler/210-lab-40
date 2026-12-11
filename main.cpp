@@ -165,8 +165,19 @@ void route(unordered_map<string, Stop>& mp, unordered_map<string, vector<pair<st
         }
     }
 
+    vector<string> ph; //built backwards from
+    string s = b;
+    while (s != a) {
+        ph.push_back(s);
+        s = pv[s];
+    }
 
+    ph.push_back(a);
 
+    cout << "Fastest Route: " << d[b] << " min " << endl;
+    for (int i = (int)ph.size() - 1; i >= 0; i--) {
+        cout << "  " << ph[i] << " - " << mp[ph[i]].nm << endl;
+    }
 
-
+    
 }
