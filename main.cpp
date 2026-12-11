@@ -7,6 +7,7 @@
 #include <vector>
 #include <queue>
 
+const int CAP = 3;
 using namespace std;
 
 struct Stop { //struct holding all the stop information
@@ -24,7 +25,8 @@ void look(unordered_map<string, Stop>& mp);
 void all(unordered_map<string, Stop>& mp);
 void conn(unordered_map<string, Stop>& mp, unordered_map<string, vector<pair<string, int>>>& g);
 void route(unordered_map<string, Stop>& mp, unordered_map<string, vector<pair<string, int>>>& g);
-
+void addr(unordered_map<string, Stop>& mp, unordered_map<string, queue<string>>& q);
+void board(unordered_map<string, Stop>& mp, unordered_map<string, queue<string>>& q);
 
 int main() {
     unordered_map<string, Stop> mp; //unordered map
@@ -48,17 +50,24 @@ int main() {
         cout << "Choice: ";
 
         cin >> c;
-
-        if (c == 1) { //menu selection scheme
+        if (cin.fail()) { //fail
+            cin.clear();
+            cout << "Invalid choice. " << endl;
+            c = -1;
+        } else if (c == 1) { //menu selection scheme
             look(mp);
         } else if (c == 2) {
             all(mp);
         } else if (c == 3) {
             route(mp, g);
-        } else if (c == 4 || c == 5) {
-            cout << "Coming soon" << endl;
+        } else if (c == 4) {
+            addr(mp, q);
+        } else if (c == 5) {
+            board(mp, q);
         } else if (c == 6) {
             conn(mp, g);
+        } else if (c != 0) {
+            cout << "Invalid choice. " << endl;
         }
     }
 
