@@ -6,7 +6,7 @@
 #include <unordered_map>
 using namespace std;
 
-struct Stop {
+struct Stop { //struct holding all the stop information
     string id;
     string nm;
     int rt;
@@ -14,22 +14,20 @@ struct Stop {
     bool xf;
 };
 
-void load(unordered_map<string, Stop>& mp, string fn);
+void load(unordered_map<string, Stop>& mp, string fn); //func protos
 void show(Stop s);
 void look(unordered_map<string, Stop>& mp);
 void all(unordered_map<string, Stop>& mp);
 
 
 int main() {
-    unordered_map<string, Stop> mp;
+    unordered_map<string, Stop> mp; //unordered map
     load(mp, "stops.txt");
     cout << "Loaded " << mp.size() << " stops." << endl;
 
-
-
     int c = -1;
     while (c != 0) {
-        cout << "\n<<== Transit Route Planner ==>>" << endl;
+        cout << "\n<<== Transit Route Planner ==>>" << endl; //menue
         cout << "------------------------------" << endl;
         cout << "1. Look up stop by ID" << endl;
         cout << "2. List all stops" << endl;
@@ -41,7 +39,7 @@ int main() {
 
         cin >> c;
 
-        if (c == 1) {
+        if (c == 1) { //menue slection scheme
             look(mp);
         } else if (c == 2) {
             all(mp);
@@ -66,7 +64,7 @@ void load(unordered_map<string, Stop>& mp, string fn) {
 }
 
 void show(Stop s) {
-    cout << s.id << " - " << s.nm << " | Route " << s.rt << " | Wait " << s.wt << " min | Transfer: ";
+    cout << s.id << " - " << s.nm << " | Route " << s.rt << " | Wait " << s.wt << " min | Transfer: "; // stop tables
     if (s.xf) {
         cout << "Yes";
     } else {
@@ -82,7 +80,7 @@ void look(unordered_map<string, Stop>& mp) {
     if (mp.count(id)) {
         show(mp[id]);
     } else {
-        cout << "Stop not found." << endl;
+        cout << "Stop not found." << endl; //stop search fallback
     }
 }
 
