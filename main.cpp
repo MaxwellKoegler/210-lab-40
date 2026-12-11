@@ -48,18 +48,25 @@ int main() {
 
         cin >> c;
 
-        if (c == 1) { //menue slection scheme
+        if (c == 1) { //menu selection scheme
             look(mp);
         } else if (c == 2) {
             all(mp);
-        } else if (c >= 3 && c <= 5) {
+        } else if (c == 3) {
+            route(mp, g);
+        } else if (c == 4 || c == 5) {
             cout << "Coming soon" << endl;
+        } else if (c == 6) {
+            conn(mp, g);
         }
     }
+
     cout << "Goodbye!" << endl;
     return 0;
 
 }
+
+
 
 void load(unordered_map<string, Stop>& mp, string fn) {
     ifstream fin(fn);
@@ -179,5 +186,5 @@ void route(unordered_map<string, Stop>& mp, unordered_map<string, vector<pair<st
         cout << "  " << ph[i] << " - " << mp[ph[i]].nm << endl;
     }
 
-    
+
 }
