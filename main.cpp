@@ -222,7 +222,12 @@ void board(unordered_map<string, Stop>& mp, unordered_map<string, queue<string>>
         return;
     }
     cout << "Bus arrives at " << mp[id].nm << " (room for " << CAP << ")" << endl;
-
-
+    int n = 0;
+    while (!q[id].empty() && n < CAP) { //first boards first
+        cout << "  " << q[id].front() << " boards" << endl;
+        q[id].pop();
+        n++;
+    }
+    cout << q[id].size() << " still waiting." << endl;
 }
 
