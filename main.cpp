@@ -110,3 +110,17 @@ void edges(unordered_map<string, vector<pair<string, int>>>& g, string fn) {
     }
     fin.close();
 }
+
+void conn(unordered_map<string, Stop>& mp, unordered_map<string, vector<pair<string, int>>>& g) {
+    string id;
+    cout << "Enter stop ID: ";
+    cin >> id;
+    if (!mp.count(id)) {
+        cout << "Stop not found. " << endl;
+        return;
+    }
+    cout << mp[id].nm << " connects to: " << endl;
+    for (auto& e : g[id]) {
+        cout << "  " << e.first << " -  " << mp[e.first].nm << " (" << e.second << " min) " << endl;
+    }
+}
