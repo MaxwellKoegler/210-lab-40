@@ -34,9 +34,6 @@ int main() {
     edges(g, "edges.txt");
     cout << "Loaded " << mp.size() << " stops." << endl;
 
-
-    cout << "Loaded " << mp.size() << " stops." << endl;
-
     int c = -1;
     while (c != 0) {
         cout << "\n<<== Transit Route Planner ==>>" << endl; //menue
