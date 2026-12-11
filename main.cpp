@@ -143,6 +143,27 @@ void route(unordered_map<string, Stop>& mp, unordered_map<string, vector<pair<st
     for (auto& p : mp) {
         d[p.first] = 1000000;
     }
+    // min heap for closest stop first
+    priority_queue<pair<int, string>, vector<pair<int, string>>, greater<pair<int, string>>> pq;
+    d[a] = 0;
+    pq.push({0, a});
+
+    while (!pq.empty()) {
+        int t = pq.top().first;
+        string u = pq.top().second;
+        pq.pop();
+        if (t > d[u]) { //old entry, already found faster
+            continue;
+        }
+        for (auto& e : g[u]) {
+            int nt = t + e.second;
+            if (nt < d[e.first]) {
+                d[e.first] = nt;
+                pv[e.first] = u;
+                pq.push({nt, e.first});
+            }
+        }
+    }
 
 
 
