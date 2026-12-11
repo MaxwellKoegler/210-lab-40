@@ -14,6 +14,39 @@ struct Stop {
     bool xf;
 };
 
+void load(unordered_map<string, Stop>& mp, string fn);
+void show(Stop s);
+void look(unordered_map<string, Stop>& mp);
+void all(unordered_map<string, Stop>& mp);
+
+
+int main() {
+    unordered_map<string, Stop> mp;
+    load(mp, "stops.txt");
+    cout << "Loaded " << mp.size() << " stops." << endl;
+
+
+
+    int c = -1;
+    while (c != 0) {
+        cout << "\n=== Transit Route Planner ===" << endl;
+        cout << "1. Look up stop by ID" << endl;
+        cout << "2. List all stops" << endl;
+        cout << "3. Find fastest route" << endl;
+        cout << "4. Add rider to a stop" << endl;
+        cout << "5. Bus arrives (board riders)" << endl;
+        cout << "0. Exit" << endl;
+        cout << "Choice: ";
+        
+        cin >> c;
+
+
+
+
+    }
+
+
+}
 
 void load(unordered_map<string, Stop>& mp, string fn) {
     ifstream fin(fn);
@@ -47,5 +80,9 @@ void look(unordered_map<string, Stop>& mp) {
     }
 }
 
+
 void all(unordered_map<string, Stop>& mp) {
+    for (auto& p : mp) {
+        show(p.second);
+    }
 }
