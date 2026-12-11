@@ -29,7 +29,10 @@ void route(unordered_map<string, Stop>& mp, unordered_map<string, vector<pair<st
 int main() {
     unordered_map<string, Stop> mp; //unordered map
     unordered_map<string, vector<pair<string, int>>> g; //adjacency graph
+
     load(mp, "stops.txt");
+    edges(g, "edges.txt");
+    cout << "Loaded " << mp.size() << " stops." << endl;
 
 
     cout << "Loaded " << mp.size() << " stops." << endl;
@@ -43,6 +46,7 @@ int main() {
         cout << "3. Find fastest route" << endl;
         cout << "4. Add rider to a stop" << endl;
         cout << "5. Bus arrives (board riders)" << endl;
+        cout << "6. Show stop connections" << endl;
         cout << "0. Exit" << endl;
         cout << "Choice: ";
 
