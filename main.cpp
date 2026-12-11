@@ -6,6 +6,7 @@
 #include <unordered_map>
 #include <vector>
 #include <queue>
+
 using namespace std;
 
 struct Stop { //struct holding all the stop information
@@ -17,14 +18,20 @@ struct Stop { //struct holding all the stop information
 };
 
 void load(unordered_map<string, Stop>& mp, string fn); //func protos
+void edges(unordered_map<string, vector<pair<string, int>>>& g, string fn);
 void show(Stop s);
 void look(unordered_map<string, Stop>& mp);
 void all(unordered_map<string, Stop>& mp);
+void conn(unordered_map<string, Stop>& mp, unordered_map<string, vector<pair<string, int>>>& g);
+void route(unordered_map<string, Stop>& mp, unordered_map<string, vector<pair<string, int>>>& g);
 
 
 int main() {
     unordered_map<string, Stop> mp; //unordered map
+    unordered_map<string, vector<pair<string, int>>> g; //adjacency graph
     load(mp, "stops.txt");
+
+
     cout << "Loaded " << mp.size() << " stops." << endl;
 
     int c = -1;
@@ -91,4 +98,15 @@ void all(unordered_map<string, Stop>& mp) {
     for (auto& p : mp) {
         show(p.second);
     }
+}
+
+void edges(unordered_map<string, vector<pair<string, int>>>& g, string fn) {
+    ifstream fin(fn);
+    string a, b;
+    int t;
+    while (fin >> a >> b >> t) { //double sided roads
+        g[a].push_back({b, t});
+        g[b].push_back({a, t});
+    }
+    fin.close();
 }
