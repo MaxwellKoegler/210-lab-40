@@ -208,3 +208,21 @@ void addr(unordered_map<string, Stop>& mp, unordered_map<string, queue<string>>&
     q[id].push(r); //joins the back of the line
     cout << r << " is waiting at " << mp[id].nm << ". " << q[id].size() << " in line." << endl;
 }
+
+void board(unordered_map<string, Stop>& mp, unordered_map<string, queue<string>>& q) {
+    string id;
+    cout << "Enter stop ID: ";
+    cin >> id;
+    if (!mp.count(id)) {
+        cout << "Stop not found." << endl;
+        return;
+    }
+    if (q[id].empty()) {
+        cout << "No riders waiting at " << mp[id].nm << "." << endl;
+        return;
+    }
+    cout << "Bus arrives at " << mp[id].nm << " (room for " << CAP << ")" << endl;
+
+
+}
+
