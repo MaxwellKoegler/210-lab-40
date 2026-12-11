@@ -29,7 +29,8 @@ int main() {
 
     int c = -1;
     while (c != 0) {
-        cout << "\n=== Transit Route Planner ===" << endl;
+        cout << "\n<<== Transit Route Planner ==>>" << endl;
+        cout << "------------------------------" << endl;
         cout << "1. Look up stop by ID" << endl;
         cout << "2. List all stops" << endl;
         cout << "3. Find fastest route" << endl;
@@ -37,14 +38,19 @@ int main() {
         cout << "5. Bus arrives (board riders)" << endl;
         cout << "0. Exit" << endl;
         cout << "Choice: ";
-        
+
         cin >> c;
 
-
-
-
+        if (c == 1) {
+            look(mp);
+        } else if (c == 2) {
+            all(mp);
+        } else if (c >= 3 && c <= 5) {
+            cout << "Coming soon" << endl;
+        }
     }
-
+    cout << "Goodbye!" << endl;
+    return 0;
 
 }
 
