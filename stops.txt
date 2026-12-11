@@ -1,0 +1,22 @@
+DVC01 10 5 1 Diablo Valley College
+PHB02 10 4 1 Pleasant Hill BART
+CCB03 10 8 0 Contra Costa Blvd
+GRG04 14 6 0 Gregory Lane
+CHB05 14 5 1 Concord BART
+TDC06 14 9 0 Todos Santos Plaza
+WCB07 7 6 1 Walnut Creek BART
+BRD08 7 10 0 Broadway Plaza
+YGN09 7 12 0 Ygnacio Valley Rd
+MTD10 7 15 0 Mt Diablo Blvd
+LAF11 6 8 1 Lafayette BART
+MRG12 6 14 0 Moraga Center
+STM13 6 11 0 Saint Marys College
+ORB14 6 9 1 Orinda BART
+MTZ15 16 13 1 Martinez Amtrak
+MHL16 16 10 0 Morello Ave
+PCH17 16 12 0 Pacheco Blvd
+NCB18 20 7 1 North Concord BART
+CLY19 20 15 0 Clayton Rd
+SRV20 21 9 0 San Ramon Valley Blvd
+DAN21 21 11 1 Danville Park and Ride
+ALM22 21 14 0 Alamo Plaza
