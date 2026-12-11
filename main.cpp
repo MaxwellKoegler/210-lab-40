@@ -31,7 +31,7 @@ void board(unordered_map<string, Stop>& mp, unordered_map<string, queue<string>>
 int main() {
     unordered_map<string, Stop> mp; //unordered map
     unordered_map<string, vector<pair<string, int>>> g; //adjacency graph
-
+    unordered_map<string, queue<string>> q;
     load(mp, "stops.txt");
     edges(g, "edges.txt");
     cout << "Loaded " << mp.size() << " stops." << endl;
