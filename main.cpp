@@ -35,3 +35,17 @@ void show(Stop s) {
     }
     cout << endl;
 }
+
+void look(unordered_map<string, Stop>& mp) {
+    string id;
+    cout << "Enter stop ID: ";
+    cin >> id;
+    if (mp.count(id)) {
+        show(mp[id]);
+    } else {
+        cout << "Stop not found." << endl;
+    }
+}
+
+void all(unordered_map<string, Stop>& mp) {
+}
