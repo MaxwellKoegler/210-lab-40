@@ -123,4 +123,29 @@ void conn(unordered_map<string, Stop>& mp, unordered_map<string, vector<pair<str
     for (auto& e : g[id]) {
         cout << "  " << e.first << " -  " << mp[e.first].nm << " (" << e.second << " min) " << endl;
     }
+
+    
+}
+
+void route(unordered_map<string, Stop>& mp, unordered_map<string, vector<pair<string, int>>>& g) {
+    string a, b;
+    cout << "Start stop ID: ";
+    cin >> a;
+    cout << "End stop ID: ";
+    cin >> b;
+    if (!mp.count(a) || !mp.count(b)) {
+        cout << "Stop not found. " << endl;
+        return;
+    }
+
+    unordered_map<string, int> d; //best to each stop
+    unordered_map<string, string> pv; //from
+    for (auto& p : mp) {
+        d[p.first] = 1000000;
+    }
+
+
+
+
+
 }
