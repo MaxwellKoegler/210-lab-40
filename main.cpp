@@ -76,8 +76,6 @@ int main() {
 
 }
 
-
-
 void load(unordered_map<string, Stop>& mp, string fn) {
     ifstream fin(fn);
     Stop s;
@@ -140,7 +138,6 @@ void conn(unordered_map<string, Stop>& mp, unordered_map<string, vector<pair<str
     for (auto& e : g[id]) {
         cout << "  " << e.first << " -  " << mp[e.first].nm << " (" << e.second << " min) " << endl;
     }
-
     
 }
 
@@ -196,5 +193,18 @@ void route(unordered_map<string, Stop>& mp, unordered_map<string, vector<pair<st
         cout << "  " << ph[i] << " - " << mp[ph[i]].nm << endl;
     }
 
+}
 
+void addr(unordered_map<string, Stop>& mp, unordered_map<string, queue<string>>& q) {
+    string id, r;
+    cout << "Enter stop ID: ";
+    cin >> id;
+    if (!mp.count(id)) {
+        cout << "Stop not found." << endl;
+        return;
+    }
+    cout << "Rider name: ";
+    cin >> r;
+    q[id].push(r); //joins the back of the line
+    cout << r << " is waiting at " << mp[id].nm << ". " << q[id].size() << " in line." << endl;
 }
