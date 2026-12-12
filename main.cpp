@@ -52,6 +52,7 @@ int main() {
         cin >> c;
         if (cin.fail()) { //fail
             cin.clear();
+             cin.ignore(1000, '\n'); // to prevent spam
             cout << "Invalid choice. " << endl;
             c = -1;
         } else if (c == 1) { //menu selection scheme
